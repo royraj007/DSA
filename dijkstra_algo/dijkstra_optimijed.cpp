@@ -1,0 +1,50 @@
+#include <bits/stdc++.h>   //o(vlogv +Elogv)  loop not nested
+using namespace std;
+ vector<pair<int,int>>adj_list[1005];
+ int dis[1005];
+ void dijkstra(int src){
+    priority_queue<int,vector<pair<int,int>>,greater<pair<int,int>>> pq;
+    pq.push({0,src});   //o(logn)
+    dis[src]=0;
+    while(!pq.empty()){  //o(v)
+        pair<int,int>par=pq.top();
+        pq.pop(); //vlogv
+        int par_node=par.second;
+        int par_dis=par.first;
+
+       //cout<<par<<" ";
+        for(pair<int,int>child:adj_list[par_node]){ //o(E) 
+            int child_node=child.first;
+            int child_dis=child.second;
+
+            if(par_dis+child_dis<dis[child_node]){
+                dis[child_node]=par_dis+child_dis;
+                pq.push({dis[child_node],child_node}); //Elogv
+
+            }
+        
+ }
+}
+ }
+int main()
+{
+    int n,e;
+    cin>>n>>e;
+   
+    while(e--){
+        int a,b,c;
+        cin>>a>>b>>c;
+        adj_list[a].push_back({b,c});
+         adj_list[b].push_back({a,c});//undirected
+    
+}
+for(int i=0;i<n;i++){
+    dis[i]=INT_MAX;
+}
+dijkstra(0); 
+for(int i=0;i<n;i++){
+   cout<<i<<"-->"<<dis[i]<<endl;
+
+}
+
+}

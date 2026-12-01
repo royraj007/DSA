@@ -1,0 +1,42 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int n,e;
+    cin>>n>>e;
+    int adj_mat[n][n];
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            if(i==j)adj_mat[i][j]=0;
+            else adj_mat[i][j]=INT_MAX;
+        }
+    } 
+   
+    while(e--){
+        int a,b,c;
+        cin>>a>>b>>c;
+        adj_mat[a][b]=c;
+        //adj_mat[b][a]=c;    //for undirected graph
+    }
+
+    // Floyd-Warshall algorithm
+    for(int k=0;k<n;k++){    //o(n^3)
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(i==j)adj_mat[i][j]=0;
+                else if(adj_mat[i][k]!=INT_MAX && adj_mat[k][j]!=INT_MAX)
+                adj_mat[i][j]=min(adj_mat[i][j],adj_mat[i][k]+adj_mat[k][j]);
+            }
+        }   
+}
+  for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            if(adj_mat[i][j]==INT_MAX)cout<<i<<"->"<<j<<": INF"<<endl;
+            else cout<<i<<"->"<<j<<": "<<adj_mat[i][j]<<endl;
+        }
+    }
+}
+
+
+
+
